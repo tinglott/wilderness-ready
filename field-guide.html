@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lights-Out Field Guide</title>
+<meta name="claude:search" content="An offline survival field guide that works with no internet. It has a stay-or-move decision tree, water, fire, shelter, compass and star navigation tools, battery and solar calculators, first aid, wild food warnings, signaling, and saved checklists. Looks like a dark utility manual app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1e8;--fg:#1d2a33;--card:#fffdf6;--ac:#b4421f;--mu:#5b6770;--ln:#d8d2c0;--ok:#2f6b3a;--box:padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c22;--fg:#e8e4d6;--card:#1d2830;--ac:#ff8a5c;--mu:#9aa7b0;--ln:#34434d;--ok:#6fcf86}}
+:root[data-theme="dark"]{--bg:#141c22;--fg:#e8e4d6;--card:#1d2830;--ac:#ff8a5c;--mu:#9aa7b0;--ln:#34434d;--ok:#6fcf86}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:10px 14px 6px;border-bottom:1px solid var(--ln)}
+h1{font-size:18px;margin:0 0 6px}input[type=search]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--fg);font-size:16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}nav button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:20px;font-size:14px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:12px 14px 60px;max-width:720px;margin:auto}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.c h3{margin:0 0 6px;font-size:16px}.c p{margin:6px 0}.c ul,.c ol{margin:6px 0;padding-left:20px}
+.warn{border-left:5px solid var(--ac)}.good{border-left:5px solid var(--ok)}
+.mu{color:var(--mu);font-size:13px}label{display:block;margin:8px 0 2px;font-size:14px}
+input[type=number],select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);font-size:16px}
+.out{margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--ln);padding:5px 4px;text-align:left}
+.ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.ck input{width:20px;height:20px;margin-top:2px}
+button.a{background:var(--ac);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-size:15px}
+</style>
+</head>
+<body>
+<header><h1>Lights-Out Field Guide <span class="mu">· works offline</span></h1>
+<input type="search" id="q" placeholder="Search: bleach, tourniquet, declination…" aria-label="Search">
+<nav id="nav"></nav></header>
+<main id="m"></main>
+<script>
+var S=[
+{id:"stop",t:"Stop",b:`
+<div class="c warn"><h3>S.T.O.P.</h3><ol><li><b>Stop.</b> Sit down, drink water, let panic pass.</li><li><b>Think.</b> Retrace how you got here.</li><li><b>Observe.</b> Check compass, weather, daylight.</li><li><b>Plan.</b> Choose one plan. If in doubt, stay.</li></ol></div>
+<div class="c"><h3>Stay or move?</h3><p>Answer in order. The first YES decides.</p>
+<ol><li>Does someone know your route and return time? <b>STAY.</b></li><li>Injured, or night or storm coming? <b>STAY.</b></li><li>Are you with a vehicle? <b>STAY.</b></li><li>Is where you are deadly (rising water, fire)? <b>MOVE</b> the shortest distance to safety.</li></ol>
+<p class="mu">Leave only if it is dangerous to stay, officials order it, or you know where you are going and can get there. Tell someone your destination, route and time first.</p></div>
+<div class="c"><h3>Priorities</h3><p>Life-threatening injuries first. Day one: shelter, water, signal, fire. Day two: tools and food. In extreme heat or cold, shelter comes first.</p></div>
+<div class="c"><h3>SURVIVAL checklist</h3><p><b>S</b>ize up · <b>U</b>se all senses · <b>R</b>emember location · <b>V</b>anquish fear · <b>I</b>mprovise · <b>V</b>alue living · <b>A</b>ct like the natives · <b>L</b>ive by your wits</p></div>
+<div class="c"><h3>Signal in threes</h3><p>Three whistle blasts, three fires, three markers. Mirror flashes carry very far. A bright tarp laid flat is visible from the air. Ground letters: <b>V</b> = need help, <b>X</b> = need medical help. Night fire or light smoke by day draws eyes. Never burn tires or fuel.</p></div>`},
+{id:"water",t:"Water",b:`
+<div class="c"><h3>How much</h3><p>Store at least 1 gallon per person per day (more in heat, illness, pregnancy). Count pets. In the field, 2 quarts a day is a bare minimum. Ration sweat, not water.</p></div>
+<div class="c good"><h3>Make water safer</h3><ol><li>Let cloudy water settle. Strain through clean cloth.</li><li>Boil at a rolling boil 1 minute (3 minutes above 6,500 ft).</li><li>No boiling? Use unscented household bleach: <b>8 drops per gallon of 6%</b> or <b>6 drops of 8.25%</b>. Stir, wait 30 minutes. Faint chlorine smell = OK. None? Repeat once, wait 15 more minutes.</li></ol><p class="warn c" style="padding:8px">Boiling and bleach do not remove fuel, pesticides or heavy metals. Never drink water you suspect is chemically contaminated.</p></div>
+<div class="c"><h3>Bleach dose calculator</h3><label>Gallons</label><input type="number" id="bg" value="1" min="0" step="0.5"><label>Bleach strength</label><select id="bs"><option value="8">6% (8 drops/gal)</option><option value="6">8.25% (6 drops/gal)</option></select><div class="out" id="bo"></div></div>
+<div class="c"><h3>Finding it</h3><ul><li>Rain, dew, clean snow (melt it first, eating it chills you)</li><li>Springs, streams, lakes, low green ground</li><li>Converging animal trails, dawn and dusk birds, swarming insects</li><li>Transpiration bag on a leafy, non-poisonous branch in sun</li><li>Seep hole beside a muddy source. Then filter and treat.</li><li>Solar stills often cost more sweat than they yield.</li></ul><p class="mu">Never drink seawater, urine, blood or alcohol. Filtering through cloth, sand and charcoal removes dirt only. Always boil or disinfect after.</p></div>`},
+{id:"fire",t:"Fire",b:`
+<div class="c warn"><h3>Safety first</h3><p>Fire outdoors only. Clear the ground, keep water or soil beside it, follow burn bans. <b>Never</b> run a stove, grill, generator or charcoal indoors or in a garage: carbon monoxide kills. Never use wet river rocks near fire, they can burst. Drown, stir, and feel for heat before leaving.</p></div>
+<div class="c"><h3>Build it</h3><ol><li>Dry base of sticks or bark.</li><li>Loose bundle of tinder (cotton with petroleum jelly, dry grass, shredded bark).</li><li>Lean kindling over it with an air gap.</li><li>Light from the upwind side.</li><li>Add larger wood slowly.</li></ol><p>Carry three ways to light: lighter, waterproof matches, spark rod.</p></div>
+<div class="c"><h3>Wet or cold</h3><ul><li>Split dead branches to reach dry wood inside.</li><li>Make a feather stick (thin curls left attached).</li><li>Build on a raft of sticks above mud or snow.</li><li>Keep a sealed dry tinder kit.</li></ul></div>
+<div class="c"><h3>Fire types</h3><p><b>Tepee:</b> hot, for cooking and signaling. <b>Log cabin:</b> light, heat, coals, dries wood. <b>Reflector:</b> green logs behind the fire push heat toward you. <b>Dakota hole:</b> fire pit joined underground to an air hole on the upwind side; saves fuel, shields wind and light (avoid rooty or peaty ground). <b>Overnight:</b> lay greenwood or a half-rotted stump over the coals so they smolder.</p></div>`},
+{id:"shelter",t:"Shelter",b:`
+<div class="c"><h3>Site rules</h3><p>Big enough to lie down, near water but above flood level. Avoid dead limbs, dry creek beds, cliff bases, insect nests, avalanche slopes. Turn the entrance 45 to 90° from the wind. Insulate from the ground: it steals heat.</p></div>
+<div class="c"><h3>Quick builds</h3><ul><li><b>Tarp A-frame:</b> line between two healthy trees at waist height, drape, stake both sides, narrow end into the wind.</li><li><b>Debris shelter:</b> ridgepole on a stump, lean sticks both sides, pile leaves or boughs thick from the bottom up like shingles, keep it barely bigger than your body. No fire inside.</li><li><b>Hot and dry:</b> two shade layers 12 to 18 in apart.</li><li><b>Wet:</b> get off the ground.</li><li><b>Snow:</b> trench or cave only with experience; keep a vent open, no open flame.</li></ul></div>
+<div class="c warn"><h3>Heat and cold</h3><table><tr><th>Problem</th><th>Act</th></tr><tr><td>Heat exhaustion: heavy sweat, pale, weak</td><td>Shade, loosen clothes, sip water</td></tr><tr><td>Heat stroke: confusion, very hot skin</td><td>Call 911, cool at once with water and fanning</td></tr><tr><td>Hypothermia: shivering, slurred speech</td><td>Get dry, insulate, warm the trunk, get help</td></tr><tr><td>Frostbite: numb, waxy skin</td><td>Do not rub. Do not thaw if it could refreeze</td></tr></table></div>`},
+{id:"nav",t:"Navigate",b:`
+<div class="c"><h3>Three norths</h3><p><b>True:</b> geographic pole, stars. <b>Magnetic:</b> your needle, drifts. <b>Grid:</b> map lines. A 1° error is about 17 m off per km. Keep compass away from metal and phones.</p></div>
+<div class="c good"><h3>Declination converter</h3><p class="mu">East is least (subtract), west is best (add), going from a true or map bearing to a compass setting.</p>
+<label>True or map bearing (°)</label><input type="number" id="db" value="90"><label>Declination (°)</label><input type="number" id="dd" value="12"><label>Direction</label><select id="dz"><option value="E">East</option><option value="W">West</option></select><div class="out" id="do"></div></div>
+<div class="c"><h3>Back bearing</h3><label>Forward bearing (°)</label><input type="number" id="bb" value="70"><div class="out" id="bo2"></div><p class="mu">Under 180: add 180. Over 180: subtract 180.</p></div>
+<div class="c"><h3>Bearing in 3 steps</h3><ol><li>Lay the baseplate edge from you to the target, direction arrow pointing to the target.</li><li>Turn the dial until its lines run parallel to the map grid. Ignore the needle.</li><li>Lift the compass, turn your body until the red needle sits in the orienting arrow. Walk that heading.</li></ol></div>
+<div class="c"><h3>Aim off</h3><p>Heading for a bridge or a spot on a long line (river, road)? Aim deliberately to one side. When you hit the line, you know which way to turn.</p></div>
+<div class="c"><h3>Resection (where am I?)</h3><p>Pick two landmarks 60 to 120° apart, take bearings, convert to true, draw lines backward on the map. You are where they cross.</p></div>
+<div class="c good"><h3>Escape bearing</h3><p>Before you leave home, find a huge handrail on the map (road, river, coast) and write: “If lost, the highway is to the West. Walk 270° True.” Dial it, keep red in the shed, walk until you hit it. No direction is naturally “toward people”, so set this in advance.</p></div>
+<div class="c"><h3>Sun: shadow stick</h3><ol><li>Push a straight stick into level ground. Mark the shadow tip.</li><li>Wait 15+ minutes. Mark the new tip.</li><li>First mark is roughly west, second is east. Stand with left foot on the first, right on the second: you face north.</li></ol><p class="mu">Northern Hemisphere watch trick: point the hour hand at the sun; south is halfway between it and 12 (or 1 in daylight saving).</p></div>
+<div class="c"><h3>Stars</h3><ul><li><b>North:</b> from the two Big Dipper pointer stars (Dubhe and Merak), go about 5 gaps to Polaris. Drop straight to the horizon: true north. Backup: Cassiopeia opens roughly toward the pole.</li><li><b>South:</b> extend the Southern Cross about 4.5 lengths, then drop to the horizon. There is no bright pole star.</li><li><b>East and west:</b> Orion’s belt star Mintaka rises due east and sets due west from anywhere.</li><li><b>Latitude:</b> height of the visible pole above the horizon equals your latitude.</li><li><b>Two-stick check:</b> star rises = facing east; sinks = west; slides left = north; slides right = south. Coarse only; avoid stars near the poles.</li><li>Allow 20 to 30 minutes for night vision. No phone screens.</li></ul></div>
+<div class="c"><h3>Slopes</h3><p>People drift downhill while sidehilling, so aim for the uphill side of landmarks. Small knolls just under the contour interval may not be on the map.</p></div>`},
+{id:"power",t:"Power",b:`
+<div class="c warn"><h3>Rules</h3><ol><li>Never connect homemade power to house wiring or a wall outlet. It can kill a neighbor or utility worker.</li><li>Treat every downed line as live.</li><li>Never charge lead-acid batteries in a closed room (explosive gas).</li><li>Buy safety parts new: charge controller, fuses, voltmeter.</li><li>Powered medical equipment: plan with the care team now. Junkyard power is not life support.</li></ol></div>
+<div class="c good"><h3>Battery charge from resting voltage</h3><p class="mu">12 V flooded lead-acid, rested several hours.</p><label>Volts</label><input type="number" id="bv" value="12.4" step="0.01"><div class="out" id="bvo"></div><p class="mu">Stop draining near 12.2 V. Reject cracked, swollen, leaking or rotten-egg batteries.</p></div>
+<div class="c"><h3>Battery runtime</h3><label>Battery amp-hours</label><input type="number" id="ah" value="60"><label>Load watts</label><input type="number" id="lw" value="5"><div class="out" id="ro"></div><p class="mu">Uses 12 V and half the capacity, so an old battery gives less.</p></div>
+<div class="c"><h3>Solar per day</h3><label>Panel watts</label><input type="number" id="pw" value="100"><label>Good sun hours</label><input type="number" id="sh" value="4"><div class="out" id="so"></div><p class="mu">About 70% after losses. Phone charge ≈ 15 Wh, 5 W LED for 5 h ≈ 25 Wh.</p></div>
+<div class="c"><h3>Micro-hydro estimate</h3><p class="mu">Flow: time to fill a 5 gal bucket. Head: vertical drop in feet.</p><label>Seconds to fill 5 gal</label><input type="number" id="hs" value="30"><label>Head (ft)</label><input type="number" id="hh" value="20"><div class="out" id="ho"></div><p class="mu">Watts ≈ head × gpm ÷ 10. A rough build may give half. Check water rights, do not dam the stream.</p></div>
+<div class="c"><h3>Wiring order (small solar)</h3><ol><li>Battery in a ventilated spot. Fuse on the positive wire near the battery.</li><li>Controller to battery first (+ to +, − to −).</li><li>Panel to controller, panel covered while connecting.</li><li>Load to the controller’s load terminals.</li><li>Take apart in reverse: panel first, battery last.</li></ol><p class="mu">Never wire a panel straight to a battery. Wind and hydro: rectifier if AC, fuse, wind or hydro rated controller with dump load, battery. Never disconnect the battery while the turbine spins.</p></div>`},
+{id:"food",t:"Food",b:`
+<div class="c warn"><h3>If unsure, do not eat it</h3><p>A phone app or AI guess is not certainty. Skip all wild mushrooms. Skip unknown white berries, anything in the carrot or parsley family, unidentified bulbs. Water hemlock kills in tiny amounts. Do not use the old edibility test.</p></div>
+<div class="c warn"><h3>Buckeye vs chestnut</h3><table><tr><th></th><th>Sweet chestnut (edible)</th><th>Buckeye (toxic)</th></tr><tr><td>Husk</td><td>Densely spiny</td><td>Smooth or bumpy</td></tr><tr><td>Nut</td><td>Pointed, tassel</td><td>Round, no point</td></tr><tr><td>Leaves</td><td>Single</td><td>Fan from one stem</td></tr></table></div>
+<div class="c"><h3>Leach acorns</h3><ol><li>Discard nuts with holes or mold.</li><li>Shell and chop.</li><li>Boil and change the water repeatedly, or soak cold for days with frequent changes.</li><li>Stop when no longer bitter or puckering. Dry or use.</li></ol></div>
+<div class="c"><h3>Safe temps</h3><p>Wild game: cook to <b>165°F</b>. Fish: <b>145°F</b>, opaque and flaking. Use a thermometer. Skip sick or found-dead animals; wear gloves. Fridge keeps cold about 4 h unopened; full freezer about 48 h. Discard perishables above 40°F for 2+ hours. Skip wild shellfish without local guidance.</p></div>
+<div class="c"><h3>Canning</h3><p>Water-bath only for high-acid foods (fruit, acidified tomatoes). <b>Pressure canning</b> is the only safe way for low-acid vegetables, beans, meat; boiling does not kill botulism spores. Use current tested USDA or Extension directions. Toss bulging or leaking jars unopened.</p></div>
+<div class="c"><h3>Other</h3><ul><li>First in, first out rotation. Keep a manual can opener.</li><li>Clay pot cooler: small unglazed pot in a larger one, wet sand between, damp cloth on top. Works in dry, breezy air; not for meat, milk or insulin.</li><li>Fishing is often the best wild food: dawn or dusk, shade, logs, deeper pools.</li><li>Never feed infants watered-down formula.</li></ul></div>`},
+{id:"aid",t:"First aid",b:`
+<div class="c warn"><h3>Call 911 first if possible</h3><p>If down, send someone to the nearest fire station or hospital. Take Stop the Bleed, CPR and wilderness first aid classes. This is a reminder, not training.</p></div>
+<div class="c"><h3>Current guidance (replaces old manuals)</h3><table><tr><th>Problem</th><th>Do</th></tr><tr><td>Severe limb bleeding</td><td>Apply a tourniquet early, 2 to 3 in above the wound, not on a joint. Tighten, note the time, never loosen.</td></tr><tr><td>US pit viper bite</td><td>No cutting, suction, ice, pressure wrap or tourniquet. Keep calm and still, get emergency care.</td></tr><tr><td>Not breathing</td><td>Call 911, hard fast chest compressions, breaths if trained.</td></tr><tr><td>Plant remedies</td><td>Do not replace medicine; some interact with prescriptions.</td></tr></table></div>
+<div class="c"><h3>Hygiene</h3><p>Wash hands before food and after toilet. Latrine 200 ft from water. Change wet socks, check feet and ticks. Permethrin goes on clothing, not skin.</p></div>
+<div class="c"><h3>Needs extra planning</h3><p>Dialysis, insulin, oxygen, infants, pregnancy, elderly: ask care teams and pharmacists now. Get help at once for anyone who talks of harming themselves or others. Babies sleep on their backs on a firm flat surface.</p></div>`},
+{id:"list",t:"Checklists",b:"<div id='cl'></div>"},
+{id:"res",t:"Get more",b:`
+<div class="c"><h3>Grow this offline</h3><p>Download while you have internet; these then run with none.</p>
+<ul><li><b>Project N.O.M.A.D.</b> (GitHub, Apache 2.0): self-hosted offline server with Kiwix library, Kolibri courses, offline maps and Ollama AI. Wants a stronger computer for the AI part.</li><li><b>Kiwix</b>: offline Wikipedia and medical references.</li><li><b>Hugging Face</b> small models: Llama 3.2 1B or 3B (Meta), IBM Granite, Qwen, Gemma. Run with apps like MLC Chat, SmolChat or Google AI Edge Gallery. A 4-bit Llama 3.2 1B is about 700 MB.</li><li><b>WebLLM</b> runs a model inside a browser tab with WebGPU, then works offline after the first download.</li><li><b>MIT D-Lab</b>: clay pot coolers. <b>Ready.gov</b>, <b>Extension canning guides</b>, <b>Red Cross</b> snakebite page.</li></ul>
+<p class="warn c" style="padding:8px">Local AI can be wrong in dangerous ways. Check safety advice against the original manual.</p></div>
+<div class="c"><h3>Install this guide</h3><p>Save this page as a file or add it to your home screen while you are online. It uses no outside files.</p></div>`}
+];
+var CK=[["Water and a way to treat it",1],["Food and manual can opener",1],["Medicines and first aid kit",1],["Flashlights and weather radio",1],["CO and smoke alarms tested",1],["Printed contacts and meeting place",1],["Paper map, compass, whistle, mirror",1],["Three fire starters",1],["Two tarps and strong cord",1],["Knife, saw, shovel, gloves",1],["Escape bearing written down",1],["Fishing line and hooks",1],["Warm layers, rain gear, sturdy shoes",1]];
+var cur="stop",m=document.getElementById("m"),nav=document.getElementById("nav"),q=document.getElementById("q");
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function $(i){return document.getElementById(i)}
+function show(id){cur=id;q.value="";nav.innerHTML=S.map(function(s){return '<button class="'+(s.id==id?"on":"")+'" data-i="'+s.id+'">'+s.t+'</button>'}).join("");
+ var s=S.filter(function(x){return x.id==id})[0];m.innerHTML=s.b;wire();window.scrollTo(0,0)}
+nav.onclick=function(e){if(e.target.dataset.i)show(e.target.dataset.i)};
+q.oninput=function(){var t=q.value.trim().toLowerCase();if(!t){show(cur);return}
+ var r="";S.forEach(function(s){var d=document.createElement("div");d.innerHTML=s.b;d.querySelectorAll(".c").forEach(function(c){if(c.textContent.toLowerCase().indexOf(t)>-1&&!c.querySelector("input,select"))r+="<div class='mu'>"+s.t+"</div>"+c.outerHTML})});
+ m.innerHTML=r||"<p class='mu'>No matches.</p>"};
+function wire(){
+ var f={bg:bleach,bs:bleach,db:decl,dd:decl,dz:decl,bb:back,bv:volt,ah:run,lw:run,pw:sol,sh:sol,hs:hyd,hh:hyd};
+ for(var k in f){var e=$(k);if(e){e.oninput=f[k];f[k]()}}
+ if($("cl"))checks()}
+function n(i){return parseFloat($(i).value)||0}
+function bleach(){$("bo").textContent=Math.round(n("bg")*n("bs"))+" drops, stir, wait 30 min"}
+function decl(){var b=n("db"),d=n("dd"),r=$("dz").value=="E"?b-d:b+d;r=((r%360)+360)%360;$("do").textContent="Set compass to "+r.toFixed(0)+"°"}
+function back(){var b=n("bb"),r=b<180?b+180:b-180;$("bo2").textContent="Back bearing "+((r%360+360)%360)+"°"}
+function volt(){var v=n("bv"),p=v>=12.6?"about 100%":v>=12.4?"about 75%":v>=12.2?"about 50%":"about 25% or lower";$("bvo").textContent=p}
+function run(){var wh=n("ah")*12*0.5,l=n("lw");$("ro").textContent=l>0?(wh/l).toFixed(1)+" hours ("+wh.toFixed(0)+" Wh usable)":"Enter a load"}
+function sol(){$("so").textContent="About "+Math.round(n("pw")*n("sh")*0.7)+" Wh per day"}
+function hyd(){var s=n("hs"),g=s>0?5/s*60:0;$("ho").textContent=g.toFixed(1)+" gpm, roughly "+Math.round(g*n("hh")/10)+" W"}
+function checks(){var st=store("ck")||{};$("cl").innerHTML="<div class='c'><h3>Readiness kit</h3>"+CK.map(function(c,i){return "<label class='ck'><input type='checkbox' data-k='"+i+"' "+(st[i]?"checked":"")+"> "+c[0]+"</label>"}).join("")+"<p class='mu'>Saved on this device.</p><button class='a' id='rs'>Clear all</button></div><div class='c'><h3>Family roles</h3><p>Water keeper · Food keeper · Power keeper (adult) · Shelter keeper · Health keeper · Communications keeper. Practice one skill a weekend, and hold a monthly lights-out evening.</p></div><div class='c'><h3>Notes</h3><textarea id='nt' rows='6' style='width:100%;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);font-size:16px' placeholder='Meeting place, contacts, escape bearing…'></textarea></div>";
+ $("nt").value=store("nt")||"";$("nt").oninput=function(){store("nt",$("nt").value)};
+ $("cl").onchange=function(e){if(e.target.dataset.k!==undefined){st[e.target.dataset.k]=e.target.checked;store("ck",st)}};
+ $("rs").onclick=function(){st={};store("ck",st);checks()}}
+show("stop");
+</script>
+</body>
+</html>
